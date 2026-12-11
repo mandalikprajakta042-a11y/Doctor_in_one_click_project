@@ -2,14 +2,15 @@
 Doctor in One Click – Doctor Finder and Appointment Management System
 2. Team Members
 Vaishnavi Dattu kushare
+
 prajakta  ramdas mandlik
-3. Project Description
+4. Project Description
 Doctor in One Click is a web-based doctor discovery and appointment management system. It helps patients find suitable doctors in their nearby areas based on disease or health problem, area, specialization, or doctor name.
 Patients can register and log in, search for doctors, view doctor profiles, check available-time information, book or cancel appointments, view appointment history, and submit ratings and feedback after completed appointments.
 Doctors can log in, manage their professional profiles and availability, view appointment details, and approve, reject, or complete appointment requests.
 The administrator can manage doctor records, patient records, and appointments.
 The main aim of this project is to make doctor information easily accessible and reduce the time and effort required for patients to find suitable doctors.
-4. Tools & Technologies
+5. Tools & Technologies
 
 1. HTML5
 
