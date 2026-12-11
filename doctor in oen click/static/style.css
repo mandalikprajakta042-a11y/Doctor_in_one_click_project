@@ -1,0 +1,299 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #222;
+}
+
+
+/* NAVBAR */
+
+nav {
+    background: #1769aa;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: #e8f4ff;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+
+/* FORMS */
+
+form {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    height: 100px;
+}
+
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d4f80;
+}
+
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px 5%;
+}
+
+.features div {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+
+/* HOW IT WORKS */
+
+.how {
+    text-align: center;
+    padding: 40px;
+    background: white;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1769aa;
+    color: white;
+}
+
+
+/* FORM CONTAINER */
+
+.form-container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ccc;
+    text-align: center;
+}
+
+
+/* SEARCH */
+
+.search-page {
+    width: 85%;
+    margin: 40px auto;
+}
+
+.search-page form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-page form input {
+    flex: 1;
+}
+
+
+/* DOCTOR CARD */
+
+.doctor-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.doctor-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #1769aa;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+
+/* PROFILE */
+
+.profile-container {
+    width: 80%;
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.doctor-profile {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ccc;
+    text-align: left;
+}
+
+.doctor-profile h2 {
+    text-align: center;
+}
+
+
+.appointment-btn {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 0;
+    padding: 12px 20px;
+    background: #1769aa;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+
+/* APPOINTMENT */
+
+.appointment-container {
+    width: 80%;
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.doctor-info {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ccc;
+    text-align: left;
+}
+
+.appointment-container form {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ccc;
+}
+
+.appointment-container label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+}
+
+
+/* DASHBOARD */
+
+.dashboard {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.dashboard table,
+.profile-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.dashboard th,
+.dashboard td,
+.profile-container th,
+.profile-container td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+.dashboard th,
+.profile-container th {
+    background: #e8f4ff;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .search-page form {
+        display: block;
+    }
+
+    .dashboard {
+        overflow-x: auto;
+    }
+
+}

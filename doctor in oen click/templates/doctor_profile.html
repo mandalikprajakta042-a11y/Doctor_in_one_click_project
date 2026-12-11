@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Doctor Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Doctor in One Click</h2>
+
+    <a href="/">Home</a>
+
+    {% if dashboard %}
+
+        <a href="/doctor_logout">Logout</a>
+
+    {% else %}
+
+        <a href="/search">Search Doctors</a>
+        <a href="/login">Login</a>
+
+    {% endif %}
+
+</nav>
+
+
+<div class="profile-container">
+
+    {% if dashboard %}
+
+        <h1>Doctor Dashboard</h1>
+
+    {% else %}
+
+        <h1>Doctor Profile</h1>
+
+    {% endif %}
+
+
+    <div class="doctor-profile">
+
+        <h2>{{ doctor["name"] }}</h2>
+
+        <p>
+            <b>Qualification:</b>
+            {{ doctor["qualification"] }}
+        </p>
+
+        <p>
+            <b>Specialization:</b>
+            {{ doctor["specialization"] }}
+        </p>
+
+        <p>
+            <b>Experience:</b>
+            {{ doctor["experience"] }}
+        </p>
+
+        <p>
+            <b>Clinic / Hospital:</b>
+            {{ doctor["clinic"] }}
+        </p>
+
+        <p>
+            <b>Area:</b>
+            {{ doctor["area"] }}
+        </p>
+
+        <p>
+            <b>Contact:</b>
+            {{ doctor["contact"] }}
+        </p>
+
+        <p>
+            <b>Available Time:</b>
+            {{ doctor["available_time"] }}
+        </p>
+
+        <p>
+            <b>Diseases Treated:</b>
+            {{ doctor["diseases"] }}
+        </p>
+
+
+        {% if not dashboard %}
+
+            <a class="appointment-btn"
+               href="/appointment/{{ doctor['id'] }}">
+
+                Book Appointment
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if dashboard %}
+
+        <h2>My Appointments</h2>
+
+
+        {% if appointments %}
+
+        <table>
+
+            <tr>
+
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+
+            </tr>
+
+
+            {% for appointment in appointments %}
+
+            <tr>
+
+                <td>
+                    {{ appointment["patient_name"] }}
+                </td>
+
+                <td>
+                    {{ appointment["appointment_date"] }}
+                </td>
+
+                <td>
+                    {{ appointment["appointment_time"] }}
+                </td>
+
+                <td>
+                    {{ appointment["status"] }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>No appointments available.</p>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

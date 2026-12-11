@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Doctor in One Click</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Doctor in One Click</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+        <a href="/login">Patient Login</a>
+        <a href="/register">Register</a>
+        <a href="/doctor_login">Doctor Login</a>
+        <a href="/admin">Admin</a>
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <h1>Find the Right Doctor Near You</h1>
+
+    <p>
+        Search doctors by disease and area.
+    </p>
+
+
+    <form action="/search" method="GET">
+
+        <input
+            type="text"
+            name="disease"
+            placeholder="Enter Disease e.g. Fever"
+            required
+        >
+
+        <input
+            type="text"
+            name="area"
+            placeholder="Enter Area e.g. Niphad"
+            required
+        >
+
+        <button type="submit">
+            Search Doctor
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="features">
+
+    <div>
+        <h3>Disease Search</h3>
+        <p>Find doctors according to health problems.</p>
+    </div>
+
+    <div>
+        <h3>Area Search</h3>
+        <p>Find doctors available in your area.</p>
+    </div>
+
+    <div>
+        <h3>Doctor Information</h3>
+        <p>View qualification and specialization.</p>
+    </div>
+
+    <div>
+        <h3>Appointment</h3>
+        <p>Book an appointment with the selected doctor.</p>
+    </div>
+
+</section>
+
+
+<section class="how">
+
+    <h2>How It Works</h2>
+
+    <p>1. Enter Disease</p>
+    <p>2. Enter Area</p>
+    <p>3. Find Doctor</p>
+    <p>4. View Profile</p>
+    <p>5. Book Appointment</p>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Doctor in One Click
+    </p>
+
+</footer>
+
+</body>
+
+</html>

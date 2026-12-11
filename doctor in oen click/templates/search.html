@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Search Doctors</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Doctor in One Click</h2>
+
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+
+</nav>
+
+
+<div class="search-page">
+
+    <h1>Find a Doctor</h1>
+
+
+    <form action="/search" method="GET">
+
+        <input
+            type="text"
+            name="disease"
+            placeholder="Disease"
+            value="{{ disease }}"
+        >
+
+        <input
+            type="text"
+            name="area"
+            placeholder="Area"
+            value="{{ area }}"
+        >
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+    <h2>Available Doctors</h2>
+
+
+    {% if doctors %}
+
+        {% for doctor in doctors %}
+
+        <div class="doctor-card">
+
+            <h2>{{ doctor["name"] }}</h2>
+
+            <p>
+                <b>Qualification:</b>
+                {{ doctor["qualification"] }}
+            </p>
+
+            <p>
+                <b>Specialization:</b>
+                {{ doctor["specialization"] }}
+            </p>
+
+            <p>
+                <b>Experience:</b>
+                {{ doctor["experience"] }}
+            </p>
+
+            <p>
+                <b>Clinic:</b>
+                {{ doctor["clinic"] }}
+            </p>
+
+            <p>
+                <b>Area:</b>
+                {{ doctor["area"] }}
+            </p>
+
+            <p>
+                <b>Diseases Treated:</b>
+                {{ doctor["diseases"] }}
+            </p>
+
+            <a href="/doctor/{{ doctor['id'] }}">
+                View Profile
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No doctors found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Doctor in One Click</h2>
+
+    <a href="/">Home</a>
+
+    {% if dashboard %}
+
+        <a href="/admin_logout">Logout</a>
+
+    {% endif %}
+
+</nav>
+
+
+{% if not dashboard %}
+
+<div class="form-container">
+
+    <h1>Admin Login</h1>
+
+    <form method="POST">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Admin Email"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Admin Password"
+            required
+        >
+
+        <button type="submit">
+            Admin Login
+        </button>
+
+    </form>
+
+</div>
+
+
+{% else %}
+
+
+<div class="dashboard">
+
+    <h1>Admin Dashboard</h1>
+
+
+    <h2>Doctor List</h2>
+
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Qualification</th>
+            <th>Specialization</th>
+            <th>Area</th>
+            <th>Contact</th>
+
+        </tr>
+
+
+        {% for doctor in doctors %}
+
+        <tr>
+
+            <td>{{ doctor["id"] }}</td>
+            <td>{{ doctor["name"] }}</td>
+            <td>{{ doctor["qualification"] }}</td>
+            <td>{{ doctor["specialization"] }}</td>
+            <td>{{ doctor["area"] }}</td>
+            <td>{{ doctor["contact"] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <br><br>
+
+
+    <h2>All Appointments</h2>
+
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+
+        </tr>
+
+
+        {% for appointment in appointments %}
+
+        <tr>
+
+            <td>{{ appointment["id"] }}</td>
+
+            <td>
+                {{ appointment["patient_name"] }}
+            </td>
+
+            <td>
+                {{ appointment["doctor_name"] }}
+            </td>
+
+            <td>
+                {{ appointment["appointment_date"] }}
+            </td>
+
+            <td>
+                {{ appointment["appointment_time"] }}
+            </td>
+
+            <td>
+                {{ appointment["status"] }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endif %}
+
+</body>
+
+</html>

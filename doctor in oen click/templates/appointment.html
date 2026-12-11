@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Book Appointment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Doctor in One Click</h2>
+
+    <a href="/">Home</a>
+    <a href="/logout">Logout</a>
+
+</nav>
+
+
+<div class="appointment-container">
+
+    <h1>Book Appointment</h1>
+
+
+    <div class="doctor-info">
+
+        <h2>{{ doctor["name"] }}</h2>
+
+        <p>
+            <b>Qualification:</b>
+            {{ doctor["qualification"] }}
+        </p>
+
+        <p>
+            <b>Specialization:</b>
+            {{ doctor["specialization"] }}
+        </p>
+
+        <p>
+            <b>Clinic:</b>
+            {{ doctor["clinic"] }}
+        </p>
+
+        <p>
+            <b>Area:</b>
+            {{ doctor["area"] }}
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        <label>Appointment Date</label>
+
+        <input
+            type="date"
+            name="date"
+            required
+        >
+
+
+        <label>Appointment Time</label>
+
+        <input
+            type="time"
+            name="time"
+            required
+        >
+
+
+        <button type="submit">
+            Confirm Appointment
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
